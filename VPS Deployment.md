@@ -234,3 +234,11 @@ pm2 reload footballbank-media-portal
 ```
 
 One staging caveat: the PM2 config maps the staging portal to port `3101`, but the portal’s current start script specifies port `3001`. Use the production setup above for now; staging needs a small configuration adjustment first.
+
+
+Then check your public site and media subdomain in a browser. If a process fails, inspect its logs:
+
+```bash
+pm2 logs footballbank-main --lines 50
+pm2 logs footballbank-media-portal --lines 50
+```

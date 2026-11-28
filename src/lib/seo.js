@@ -15,6 +15,18 @@ export const siteConfig = {
   keywords: [
     "football talent",
     "soccer players",
+    "football scouting",
+    "soccer scouting",
+    "football scout",
+    "soccer scout",
+    "player scouting services",
+    "scouting services for clubs",
+    "football talent identification",
+    "player recruitment scouting",
+    "football scouting reports",
+    "scout de fútbol",
+    "ojeo de fútbol",
+    "captación de jugadores de fútbol",
     "football scouts",
     "player profiles",
     "football recruitment",
@@ -289,6 +301,30 @@ export function generateStructuredData(type, data) {
         ...(data.logo && { logo: data.logo }),
         ...(data.foundedDate && { foundingDate: data.foundedDate }),
         ...(data.location && { location: data.location })
+      };
+
+    case "service":
+      return {
+        ...baseData,
+        "@type": "Service",
+        name: data.name,
+        serviceType: data.serviceType,
+        description: data.description,
+        url: `${siteConfig.url}${data.url}`,
+        inLanguage: data.locale,
+        areaServed: {
+          "@type": "Place",
+          name: "Worldwide"
+        },
+        provider: {
+          "@type": "Organization",
+          name: siteConfig.name,
+          url: siteConfig.url
+        },
+        audience: {
+          "@type": "BusinessAudience",
+          audienceType: "Football clubs, academies and football organizations"
+        }
       };
 
     case "event":

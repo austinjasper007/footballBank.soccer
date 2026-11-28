@@ -15,6 +15,10 @@ export function SubmissionDetailDialog({
   const { toast } = useToast();
 
   if (!submission) return null;
+  const representingAgent =
+    typeof submission.agent === "string" && submission.agent.trim()
+      ? submission.agent.trim()
+      : "Not Provided";
 
   const handleApprove = () => {
     onApprove(submission.id);
@@ -88,6 +92,7 @@ export function SubmissionDetailDialog({
               <div className="space-y-2 text-sm">
                 <p><strong>Email:</strong> {submission.email || "Not provided"}</p>
                 <p><strong>Phone:</strong> {submission.phone || "Not provided"}</p>
+                <p><strong>Agent:</strong> {representingAgent}</p>
                 <p className="flex items-center gap-1">
                   <MapPin className="h-3 w-3" />
                   <strong>Location:</strong> {submission.country || "Not provided"}

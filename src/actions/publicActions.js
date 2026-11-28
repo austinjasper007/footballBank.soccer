@@ -23,6 +23,7 @@ const PUBLIC_PLAYER_PROFILE_FIELDS = [
   "lastName",
   "position",
   "country",
+  "agent",
   "currentClub",
   "headshotUrl",
   "imageUrl",

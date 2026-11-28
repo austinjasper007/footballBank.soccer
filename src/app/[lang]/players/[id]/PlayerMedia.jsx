@@ -54,6 +54,10 @@ export default function PlayerMedia({
     ...(player.videoAdditional || []),
   ].filter(Boolean);
   const fullName = `${player.firstName} ${player.lastName}`;
+  const agent =
+    typeof player.agent === "string" && player.agent.trim()
+      ? player.agent.trim()
+      : "Not Provided";
   const visibleSections = canViewDocuments
     ? [...sections, "documentation"]
     : sections;
@@ -130,6 +134,10 @@ export default function PlayerMedia({
                   <span>{player.position}</span>
                   <span className="text-primary-accent">/</span>
                   <span>{player.country}</span>
+                </p>
+                <p className="mt-2 break-words text-sm text-primary-text-inverse/75">
+                  <span className="font-semibold text-primary-text-inverse">Agent:</span>{" "}
+                  {agent}
                 </p>
               </div>
             </div>

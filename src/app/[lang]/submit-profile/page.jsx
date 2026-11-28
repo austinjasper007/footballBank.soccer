@@ -27,6 +27,8 @@ import { PhoneField } from "@/components/ui/PhoneField";
 import { MultiSelect } from "@/components/ui/MultiSelect";
 import { getClientDictionary } from "@/lib/client-dictionaries";
 
+const FOOTBALLBANK_AGENT = "FootballBank International";
+
 export default function PlayerSubmissionForm() {
   const { toast } = useToast();
   const router = useRouter();
@@ -55,6 +57,7 @@ export default function PlayerSubmissionForm() {
     dob: "",
     country: "",
     countryCode: "",
+    agent: "",
     currentClub: "",
     position: "",
     foot: "",
@@ -232,6 +235,17 @@ export default function PlayerSubmissionForm() {
     }));
   };
 
+  const updateAgentAffiliation = (isFootballBankAgent) => {
+    setFormData((previous) => ({
+      ...previous,
+      agent: isFootballBankAgent
+        ? FOOTBALLBANK_AGENT
+        : previous.agent === FOOTBALLBANK_AGENT
+          ? ""
+          : previous.agent,
+    }));
+  };
+
   const submitForm = async () => {
     if (!formData.headshotUrl) {
       toast({
@@ -339,6 +353,40 @@ export default function PlayerSubmissionForm() {
               phone={formData.phone}
               onCountryCodeChange={(value) => setFormData({ ...formData, phoneCountryCode: value })}
               onPhoneChange={(value) => setFormData({ ...formData, phone: value })}
+            />
+            <fieldset className="md:col-span-2">
+              <legend className="text-sm font-medium">
+                {t?.footballBankAgentQuestion || "Is FootballBank International your agent?"}
+              </legend>
+              <div className="mt-2 flex flex-wrap gap-x-6 gap-y-2">
+                <label className="flex items-center gap-2 text-sm">
+                  <input
+                    type="radio"
+                    name="player-agent-affiliation"
+                    checked={formData.agent === FOOTBALLBANK_AGENT}
+                    onChange={() => updateAgentAffiliation(true)}
+                    className="accent-primary-action"
+                  />
+                  {t?.footballBankAgentYes || "Yes"}
+                </label>
+                <label className="flex items-center gap-2 text-sm">
+                  <input
+                    type="radio"
+                    name="player-agent-affiliation"
+                    checked={formData.agent !== FOOTBALLBANK_AGENT}
+                    onChange={() => updateAgentAffiliation(false)}
+                    className="accent-primary-action"
+                  />
+                  {t?.footballBankAgentNo || "No"}
+                </label>
+              </div>
+            </fieldset>
+            <InputField
+              label={t?.agent || "Representing agent or agency (optional)"}
+              value={formData.agent}
+              onChange={(value) => setFormData({ ...formData, agent: value })}
+              disabled={formData.agent === FOOTBALLBANK_AGENT}
+              maxLength={160}
             />
             <div>
               <Label>{a?.country || "Country"} *</Label>
@@ -625,7 +673,7 @@ function ProgressBar({ progress }) {
 }
 
 // Reusable input field
-function InputField({ label, value, onChange, type = "text", disabled = false }) {
+function InputField({ label, value, onChange, type = "text", disabled = false, maxLength }) {
   return (
     <div>
       <Label>{label}</Label>
@@ -633,6 +681,7 @@ function InputField({ label, value, onChange, type = "text", disabled = false })
         type={type}
         value={value}
         disabled={disabled}
+        maxLength={maxLength}
         onChange={(e) => onChange(e.target.value)}
       />
     </div>

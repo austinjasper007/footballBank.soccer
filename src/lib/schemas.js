@@ -383,7 +383,7 @@ const playerDocumentSchema = new mongoose.Schema({
   fileName: { type: String, required: true, maxlength: 255 },
   folderPath: { type: String, default: '', maxlength: 500 },
   storagePath: { type: String, required: true, maxlength: 1024 },
-  downloadUrl: { type: String, required: true, maxlength: 4096 },
+  downloadUrl: { type: String, default: '', maxlength: 4096 },
   mimeType: { type: String, required: true, maxlength: 150 },
   fileSize: { type: Number, required: true, min: 1 },
   uploadedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },

@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import dbConnect from "@/lib/mongodb";
 import mongoose from "mongoose";
 import { sendPlayerSubmissionDecisionEmail, sendWelcomeEmail } from "@/lib/email";
-import { deletePlayerMedia } from "@/lib/firebaseStorageCleanup";
+import { deletePlayerMedia } from "@/lib/firebaseAdminStorage";
 import { requireAuth, requireRole } from "@/lib/oauth";
 
 // 🔧 Helper: safely convert any Mongoose doc(s) to plain JSON and convert _id to id

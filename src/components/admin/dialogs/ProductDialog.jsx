@@ -19,9 +19,8 @@ import {
   SelectItem,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { storage } from "@/firebase/config";
-import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { createProduct, updateProduct } from "@/actions/adminActions";
+import { uploadFileWithProgress } from "@/lib/uploadWithProgress";
 
 export function ProductDialog({
   open,
@@ -262,13 +261,9 @@ export function ProductDialog({
       let uploadedImageUrls = formData.image || [];
 
       if (imageFiles.length > 0) {
-        const uploadPromises = imageFiles.map((file) => {
-          const fileRef = ref(
-            storage,
-            `product_images/${formData.name}-${Date.now()}-${file.name}`
-          );
-          return uploadBytes(fileRef, file).then(() => getDownloadURL(fileRef));
-        });
+        const uploadPromises = imageFiles.map((file) =>
+          uploadFileWithProgress(`product_images/${formData.name}`, file),
+        );
 
         uploadedImageUrls = await Promise.all(uploadPromises);
       }

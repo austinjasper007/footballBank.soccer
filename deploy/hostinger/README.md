@@ -17,6 +17,12 @@ Set the following in the main app's environment:
 - `BUNNY_TOKEN_AUTH_KEY` (or `BUNNY_STREAM_TOKEN_AUTH_KEY`): Bunny Stream
   embed-view token-authentication key.
 - `MEDIA_PORTAL_URL`: portal origin used in access email links.
+- `FIREBASE_STORAGE_BUCKET` (or `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET`): Firebase
+  Storage bucket name.
+- `GOOGLE_APPLICATION_CREDENTIALS`: path to a private Google service-account
+  JSON file with object read/write access to the Firebase Storage bucket.
+- `CLAMAV_HOST`: ClamAV daemon host; use `127.0.0.1` on the VPS.
+- `CLAMAV_PORT`: ClamAV daemon TCP port; defaults to `3310`.
 
 Set the following in `apps/media-portal/.env`:
 
@@ -27,6 +33,63 @@ Set the following in `apps/media-portal/.env`:
 Use separate MongoDB databases and Bunny libraries/credentials for staging and
 production. Never prefix these secrets with `NEXT_PUBLIC_`. The checked-in
 `apps/media-portal/env.example` contains only variable names.
+
+## Secure Firebase uploads
+
+Image and document uploads go through the main app, are validated and scanned
+with ClamAV, then images are re-encoded before being stored. The app fails
+closed when the scanner is unavailable. Player documents are stored without
+public download tokens and are served through the app's existing private access
+checks. Player video uploads remain resumable and use a server-created Google
+Cloud Storage upload session; video files are intentionally outside the
+image/document malware-scanning scope.
+
+On the VPS, install and start ClamAV:
+
+```sh
+sudo apt update
+sudo apt install -y clamav clamav-daemon
+sudo systemctl stop clamav-freshclam
+sudo freshclam
+sudo systemctl enable --now clamav-freshclam clamav-daemon
+sudo systemctl status clamav-daemon --no-pager
+```
+
+Keep the daemon bound to loopback and configure `/etc/clamav/clamd.conf` with
+`TCPSocket 3310`, `TCPAddr 127.0.0.1`, `StreamMaxLength 32M`, and
+`MaxFileSize 32M`, `MaxScanSize 100M`, and `ScanArchive yes`. Restart
+`clamav-daemon` after configuration changes. Do not expose port 3310 publicly.
+Set `CLAMAV_HOST=127.0.0.1` and `CLAMAV_PORT=3310` in the main app environment.
+
+Create a Google Cloud service account for the Firebase project, grant it only
+the storage permissions needed to create, read, and delete bucket objects, and
+copy its JSON key to a private path outside the deployment checkout. Restrict
+the file to the app's OS user and set `GOOGLE_APPLICATION_CREDENTIALS` to its
+absolute path. Set `FIREBASE_STORAGE_BUCKET` to the exact bucket name. Never
+commit the key or expose it through a `NEXT_PUBLIC_` variable.
+
+Deploy the deny-by-default Storage rules from the repository root after
+confirming the Firebase project:
+
+```sh
+npx firebase-tools deploy --only storage --project <FIREBASE_PROJECT_ID>
+```
+
+The rules block all direct browser access. Existing Firebase download-token
+URLs remain usable for published media; private player documents have no
+download token and are read only by the authenticated app. Configure CORS on
+the bucket so browsers can upload video chunks to the server-created resumable
+sessions:
+
+```sh
+gcloud storage buckets update gs://<FIREBASE_STORAGE_BUCKET> --cors-file=storage.cors.json
+```
+
+The checked-in CORS file includes production and localhost origins. Add any
+staging origin before applying it in staging; applying the file replaces the
+bucket's existing CORS configuration. The main Nginx server allows up to 32 MB
+for images and the 25 MB player-document limit plus multipart overhead. Large
+videos upload directly to Google Cloud Storage and do not pass through Nginx.
 
 ## Bunny configuration
 

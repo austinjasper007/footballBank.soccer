@@ -20,10 +20,10 @@ export async function GET(_request, { params }) {
 
   try {
     const file = await PlayerDocument.findOne({ _id: documentId, playerId: id })
-      .select("fileName downloadUrl mimeType fileSize")
+      .select("fileName storagePath mimeType fileSize")
       .lean();
     if (!file) return jsonError("Player document not found.", 404);
-    const bytes = await fetchFirebaseDocument(file.downloadUrl, file.fileSize);
+    const bytes = await fetchFirebaseDocument(file.storagePath, file.fileSize);
     return new Response(bytes, {
       headers: {
         "Content-Type": file.mimeType || "application/octet-stream",

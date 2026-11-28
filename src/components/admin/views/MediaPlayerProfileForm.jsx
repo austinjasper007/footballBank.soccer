@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { deleteObject, ref } from "firebase/storage";
 import { ChevronLeft, ChevronRight, Plus, Save, Trash2, UploadCloud } from "lucide-react";
 import { saveMediaPlayerProfile } from "@/actions/mediaPortalActions";
-import { storage } from "@/firebase/config";
+import { deleteFirebaseStorageFile } from "@/lib/firebaseStorageCleanup";
 import { uploadFileWithProgress } from "@/lib/uploadWithProgress";
 
 const textInputClass = "h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-100";
@@ -389,21 +388,13 @@ export default function MediaPlayerProfileForm({ player, onSaved }) {
   async function removePhoto(path, multiple, index, url) {
     setPhotoProgress((current) => ({ ...current, [path]: "Removing photo…" }));
     try {
-      const fileRef = ref(storage, url);
       const emailFolder = playerStorageFolder(player.email);
       if (!emailFolder) throw new Error("This player record does not have an email address.");
       const managedFolder = `players/${emailFolder}/media-portal/`;
-      if (
-        fileRef.bucket !== storage.app.options.storageBucket
-        || !fileRef.fullPath.startsWith(managedFolder)
-      ) {
+      if (typeof url !== "string" || !url.includes(encodeURIComponent(managedFolder))) {
         throw new Error("This photo is outside the profile-managed Firebase folder and was not deleted.");
       }
-      try {
-        await deleteObject(fileRef);
-      } catch (error) {
-        if (error.code !== "storage/object-not-found") throw error;
-      }
+      await deleteFirebaseStorageFile(url);
       const currentValue = path.split(".").reduce((value, key) => value[key], profileRef.current);
       commitProfile(setNestedValue(
         profileRef.current,

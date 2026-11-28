@@ -28,7 +28,7 @@ export async function GET(_request, { params }) {
 
   try {
     const documents = await PlayerDocument.find({ playerId: id })
-      .select("fileName folderPath downloadUrl fileSize")
+      .select("fileName folderPath storagePath fileSize")
       .sort({ folderPath: 1, fileName: 1 })
       .lean();
     if (!documents.length) return jsonError("This player has no documents to archive.", 404);
@@ -45,7 +45,7 @@ export async function GET(_request, { params }) {
       if (totalBytes > MAX_PLAYER_ARCHIVE_BYTES) {
         return jsonError("The document archive exceeds the 100 MB download limit.", 413);
       }
-      const bytes = await fetchFirebaseDocument(document.downloadUrl, document.fileSize);
+      const bytes = await fetchFirebaseDocument(document.storagePath, document.fileSize);
       files[[folderPath, fileName].filter(Boolean).join("/")] = bytes;
     }
 

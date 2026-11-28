@@ -1,0 +1,14 @@
+[
+  {
+    "origin": [
+      "https://footballbank.soccer",
+      "https://www.footballbank.soccer",
+      "https://media.footballbank.soccer",
+      "http://localhost:3000",
+      "http://localhost:3001"
+    ],
+    "method": ["PUT"],
+    "responseHeader": ["Content-Type", "Content-Range", "Range"],
+    "maxAgeSeconds": 3600
+  }
+]

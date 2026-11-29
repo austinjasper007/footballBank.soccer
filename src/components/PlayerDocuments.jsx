@@ -215,7 +215,9 @@ export default function PlayerDocuments({ playerId, canManage = false }) {
           </div>
           {uploadProgress && (
             <p className="mt-3 text-xs text-blue-700">
-              Uploading {uploadProgress.fileName} · {uploadProgress.progress}%
+              {uploadProgress.progress >= 99
+                ? `Scanning and verifying ${uploadProgress.fileName}…`
+                : `Uploading ${uploadProgress.fileName} · ${uploadProgress.progress}%`}
             </p>
           )}
         </form>

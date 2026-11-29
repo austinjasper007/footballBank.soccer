@@ -78,6 +78,18 @@ export function PlayerDialog({ open, onOpenChange, player, onSave }) {
   const [uploadProgress, setUploadProgress] = useState({});
   const [pendingStorageDeletes, setPendingStorageDeletes] = useState([]);
   const uploading = Object.values(uploadProgress).some((p) => p < 100);
+  const handleUploadFailure = (key, error) => {
+    setUploadProgress((current) => {
+      const next = { ...current };
+      delete next[key];
+      return next;
+    });
+    toast({
+      title: "Upload failed",
+      description: error?.message || "The file could not be scanned and saved. Please try again.",
+      variant: "destructive",
+    });
+  };
 
   const [formData, setFormData] = useState({
     ...player,
@@ -267,7 +279,7 @@ export function PlayerDialog({ open, onOpenChange, player, onSave }) {
             ...prev.imageUrl.slice(i + 1),
           ],
         }));
-      });
+      }).catch((error) => handleUploadFailure(`img-${i}`, error));
     });
   };
 
@@ -276,14 +288,16 @@ export function PlayerDialog({ open, onOpenChange, player, onSave }) {
     const path = `players/${formData.email || Date.now()}/headshot/${file.name}`;
     uploadFileWithProgress(path, file, (p) =>
       setUploadProgress((prev) => ({ ...prev, headshot: p }))
-    ).then((url) => setFormData((prev) => ({ ...prev, headshotUrl: url })));
+    ).then((url) => setFormData((prev) => ({ ...prev, headshotUrl: url })))
+      .catch((error) => handleUploadFailure("headshot", error));
   };
 
   const handleVideoPrimaryUpload = (file) => {
     const path = `players/${formData.email || Date.now()}/videoPrimary/${file.name}`;
     uploadFileWithProgress(path, file, (p) =>
       setUploadProgress((prev) => ({ ...prev, videoPrimary: p }))
-    ).then((url) => setFormData((prev) => ({ ...prev, videoPrimary: url })));
+    ).then((url) => setFormData((prev) => ({ ...prev, videoPrimary: url })))
+      .catch((error) => handleUploadFailure("videoPrimary", error));
   };
 
   const handleVideoAdditionalUpload = (files) => {
@@ -302,7 +316,7 @@ export function PlayerDialog({ open, onOpenChange, player, onSave }) {
               ...prev.videoAdditional.slice(i + 1),
             ],
           }))
-        );
+        ).catch((error) => handleUploadFailure(`vidadd-${i}`, error));
       });
   };
 

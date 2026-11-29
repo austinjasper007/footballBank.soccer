@@ -37,7 +37,8 @@ export function uploadSecureFileWithProgress(path, file, kind, onProgress = () =
     request.open("POST", "/api/uploads/secure");
     request.upload.addEventListener("progress", (event) => {
       if (event.lengthComputable) {
-        onProgress(Math.round((event.loaded / event.total) * 100));
+        const progress = Math.round((event.loaded / event.total) * 100);
+        onProgress(event.loaded === event.total ? 99 : Math.min(progress, 98));
       }
     });
     request.addEventListener("error", () => reject(new Error("The upload connection failed.")));
@@ -53,6 +54,7 @@ export function uploadSecureFileWithProgress(path, file, kind, onProgress = () =
         reject(new Error(result.error || "The secure upload could not be completed."));
         return;
       }
+      onProgress(100);
       resolve(result);
     });
     request.send(formData);

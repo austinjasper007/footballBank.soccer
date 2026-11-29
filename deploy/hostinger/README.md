@@ -44,6 +44,29 @@ checks. Player video uploads remain resumable and use a server-created Google
 Cloud Storage upload session; video files are intentionally outside the
 image/document malware-scanning scope.
 
+### Local Windows development
+
+The local app also requires a ClamAV daemon at `127.0.0.1:3310`; the scanner
+does not run inside Next.js. One option on Windows is to install ClamAV in a
+WSL2 Ubuntu distribution:
+
+```sh
+sudo apt update
+sudo apt install -y clamav clamav-daemon
+sudo service clamav-freshclam stop
+sudo freshclam
+```
+
+In `/etc/clamav/clamd.conf`, ensure `TCPSocket 3310`, `TCPAddr 127.0.0.1`, and
+`StreamMaxLength 32M` are configured. Start the daemon with
+`sudo service clamav-daemon start`. If the app runs in Windows rather than
+inside WSL, Windows' WSL localhost forwarding must be enabled. Check the port
+from PowerShell with
+`Test-NetConnection 127.0.0.1 -Port 3310`. Set `CLAMAV_HOST=127.0.0.1` and
+`CLAMAV_PORT=3310` in `.env.local` if you use a non-default host or port, then
+restart `npm run dev`. Upload progress reaches 99% while the server scans; it
+only reaches 100% after scanning and storage both succeed.
+
 On the VPS, install and start ClamAV:
 
 ```sh

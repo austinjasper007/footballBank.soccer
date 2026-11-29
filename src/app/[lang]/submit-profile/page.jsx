@@ -89,6 +89,22 @@ export default function PlayerSubmissionForm() {
     (p) => p != null && p < 100
   );
 
+  const handleUploadFailure = (key, error) => {
+    setUploadProgress((current) => {
+      const next = { ...current };
+      delete next[key];
+      return next;
+    });
+    const message = error?.message?.toLowerCase().includes("scanning is temporarily unavailable")
+      ? t?.uploadFailedDescription || "The file could not be scanned and saved. Please try again later."
+      : error?.message || t?.uploadFailedDescription || "Please try again later.";
+    toast({
+      title: t?.uploadFailedTitle || "Upload failed",
+      description: message,
+      variant: "destructive",
+    });
+  };
+
   // ✅ Subscription check
   const checkSubscription = async () => {
     if (SUBSCRIPTIONS_DISABLED) {
@@ -558,10 +574,19 @@ export default function PlayerSubmissionForm() {
                     setUploadProgress((prev) => ({ ...prev, headshot: p }));
                   }).then((url) =>
                     setFormData((prev) => ({ ...prev, headshotUrl: url }))
-                  );
+                  ).catch((error) => handleUploadFailure("headshot", error));
                 }}
               />
-              {uploadProgress.headshot != null && <ProgressBar progress={uploadProgress.headshot} />}
+              {uploadProgress.headshot != null && (
+                <>
+                  <ProgressBar progress={uploadProgress.headshot} />
+                  {uploadProgress.headshot >= 99 && uploadProgress.headshot < 100 && (
+                    <p className="mt-1 text-xs text-primary-muted">
+                      {t?.uploadScanningLabel || "Scanning and verifying the image…"}
+                    </p>
+                  )}
+                </>
+              )}
               {formData.headshotUrl && <p className="mt-2 text-xs text-primary-muted">{t?.headshotUploaded || "Headshot uploaded successfully."}</p>}
 
               {/* Legacy multi-photo registration flow retained for historical submissions. */}
@@ -584,7 +609,7 @@ export default function PlayerSubmissionForm() {
                     setUploadProgress((prev) => ({ ...prev, videoPrimary: p }));
                   }).then((url) =>
                     setFormData((prev) => ({ ...prev, videoPrimary: url }))
-                  );
+                  ).catch((error) => handleUploadFailure("videoPrimary", error));
                 }}
               />
               {uploadProgress.videoPrimary != null && (
@@ -600,6 +625,7 @@ export default function PlayerSubmissionForm() {
                 multiple
                 onChange={(e) => {
                   const files = Array.from(e.target.files || []).slice(0, 3);
+                  if (!files.length) return;
                   const uploaders = files.map((file, i) => {
                     const path = `players/${formData.email}/videoAdditional/${file.name}`;
                     return uploadFileWithProgress(path, file, (p) => {
@@ -607,10 +633,16 @@ export default function PlayerSubmissionForm() {
                         ...prev,
                         [`vid-${i}`]: p,
                       }));
+                    }).catch((error) => {
+                      handleUploadFailure(`vid-${i}`, error);
+                      return null;
                     });
                   });
                   Promise.all(uploaders).then((urls) =>
-                    setFormData((prev) => ({ ...prev, videoAdditional: urls }))
+                    setFormData((prev) => ({
+                      ...prev,
+                      videoAdditional: urls.filter(Boolean),
+                    }))
                   );
                 }}
               />

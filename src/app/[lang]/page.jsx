@@ -31,6 +31,12 @@ export async function generateMetadata({ params }) {
     keywords: [
       "football talent",
       "soccer players",
+      "football scouting",
+      "soccer scouting services",
+      "football scout for clubs",
+      "player scouting and recruitment",
+      "ojeo de fútbol",
+      "scout de fútbol",
       "football scouts",
       "player profiles",
       "football recruitment",
@@ -39,6 +45,7 @@ export async function generateMetadata({ params }) {
       "player showcase",
     ],
     url: "/",
+    locale: lang,
   });
 }
 
@@ -87,6 +94,7 @@ export default async function HomePage({ params }) {
   const { lang } = await params;
   const dict = await getDictionary(lang);
   const home = dict?.homepage;
+  const scoutingHome = dict?.homepage?.scoutingHome;
   const briefSteps = home?.briefSteps || BRIEF_STEPS;
   const directionItems = home?.directionItems || DIRECTION;
   try {
@@ -422,6 +430,59 @@ export default async function HomePage({ params }) {
                     </div>
                   </div>
                   {/* <ArrowUpRight className="mt-1 h-4 w-4 text-primary-muted" /> */}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Scouting services */}
+        <section className="relative isolate overflow-hidden bg-primary-navy text-primary-text-inverse">
+          <div
+            className="absolute inset-0 -z-10 bg-cover bg-center"
+            style={{
+              backgroundImage:
+                "linear-gradient(90deg, rgba(11,18,32,.97) 0%, rgba(11,18,32,.9) 54%, rgba(11,18,32,.72) 100%), url('/heroPhotos/Hero-section-bg-darkened.jpg')",
+            }}
+            aria-hidden="true"
+          />
+          <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:gap-16 lg:py-20">
+            <div>
+              <p className="eyebrow">{scoutingHome.eyebrow}</p>
+              <h2 className="mt-5 max-w-2xl font-heading text-4xl leading-tight uppercase sm:text-5xl">
+                {scoutingHome.title}
+              </h2>
+              <p className="mt-5 max-w-xl text-base leading-7 text-primary-text-inverse/85 sm:text-lg sm:leading-8">
+                {scoutingHome.description}
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button variant="action" size="lg" asChild>
+                  <Link href={`/${lang}/scouting/request`}>
+                    {scoutingHome.request} <ArrowUpRight />
+                  </Link>
+                </Button>
+                <Button variant="onNavy" size="lg" asChild>
+                  <Link href={`/${lang}/scouting`}>
+                    {scoutingHome.explore} <ArrowUpRight />
+                  </Link>
+                </Button>
+              </div>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {scoutingHome.cards.map((item, index) => (
+                <div
+                  key={item.title}
+                  className="border border-white/20 bg-primary-navy/90 p-5 backdrop-blur-sm"
+                >
+                  <span className="font-heading text-sm text-primary-accent">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mt-4 font-heading text-xl leading-snug uppercase">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-primary-text-inverse/85">
+                    {item.copy}
+                  </p>
                 </div>
               ))}
             </div>

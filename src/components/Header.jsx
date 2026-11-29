@@ -43,6 +43,7 @@ export default function Header({ lang = "en" }) {
     { label: "About", path: `/${lang}/about` },
     { label: "Players", path: `/${lang}/players` },
     { label: "Clubs & Partners", path: `/${lang}/clubs-scouts` },
+    { label: "Scout", path: `/${lang}/scouting` },
     { label: "Representation", path: `/${lang}/agent` },
     // { label: "Pricing", path: `/${lang}/pricing` },
     { label: "Blog", path: `/${lang}/blog` },
@@ -60,6 +61,10 @@ export default function Header({ lang = "en" }) {
           {
             label: dict.navigation.clubsAndScouts || "Clubs & Partners",
             path: `/${lang}/clubs-scouts`,
+          },
+          {
+            label: dict.navigation.scout || "Scout",
+            path: `/${lang}/scouting`,
           },
           {
             label: dict.navigation.representation || "Representation",

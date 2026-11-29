@@ -90,6 +90,7 @@ const playerSchema = new mongoose.Schema({
   dob: { type: String, required: true },
   country: { type: String, required: true },
   countryCode: { type: String, required: true },
+  agent: { type: String, trim: true, default: "", maxlength: 160 },
   currentClub: { type: String, default: "" },
   position: { type: String, required: true },
   height: { type: String, required: true },
@@ -171,6 +172,7 @@ const submissionSchema = new mongoose.Schema({
   dob: { type: String, required: true },
   country: { type: String, required: true },
   countryCode: { type: String, required: true },
+  agent: { type: String, trim: true, default: "", maxlength: 160 },
   currentClub: { type: String, default: "" },
   position: { type: String, required: true },
   height: { type: String, required: true },
@@ -232,6 +234,41 @@ const resumeRequestSchema = new mongoose.Schema({
   decidedAt: { type: Date },
   decidedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
   createdAt: { type: Date, default: Date.now },
+  updatedAt: { type: Date, default: Date.now },
+});
+
+const scoutingRequestSchema = new mongoose.Schema({
+  organizationName: { type: String, required: true, trim: true, maxlength: 160 },
+  organizationType: { type: String, required: true, maxlength: 80 },
+  organizationCountry: { type: String, required: true, maxlength: 100 },
+  contactName: { type: String, required: true, trim: true, maxlength: 120 },
+  email: { type: String, required: true, trim: true, lowercase: true, maxlength: 320 },
+  phone: { type: String, required: true, trim: true, maxlength: 40 },
+  serviceType: { type: String, required: true, maxlength: 100 },
+  ageRange: { type: String, required: true, maxlength: 40 },
+  position: { type: String, required: true, maxlength: 60 },
+  nationality: { type: String, required: true, maxlength: 100 },
+  playingLevel: { type: String, required: true, maxlength: 80 },
+  competitionType: { type: String, required: true, maxlength: 80 },
+  budgetRange: { type: String, required: true, maxlength: 80 },
+  timeline: { type: String, required: true, maxlength: 80 },
+  preferredFoot: { type: String, required: true, maxlength: 40 },
+  extraDescription: { type: String, default: "", maxlength: 3000 },
+  status: {
+    type: String,
+    enum: ["NEW", "REVIEWING", "SHORTLISTED", "COMPLETED", "DECLINED"],
+    default: "NEW",
+    index: true,
+  },
+  adminNotes: { type: String, default: "", maxlength: 3000 },
+  notificationStatus: {
+    type: String,
+    enum: ["SENT", "FAILED"],
+    default: "FAILED",
+  },
+  notificationError: { type: String, default: "", maxlength: 500 },
+  updatedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+  createdAt: { type: Date, default: Date.now, index: true },
   updatedAt: { type: Date, default: Date.now },
 });
 
@@ -346,7 +383,7 @@ const playerDocumentSchema = new mongoose.Schema({
   fileName: { type: String, required: true, maxlength: 255 },
   folderPath: { type: String, default: '', maxlength: 500 },
   storagePath: { type: String, required: true, maxlength: 1024 },
-  downloadUrl: { type: String, required: true, maxlength: 4096 },
+  downloadUrl: { type: String, default: '', maxlength: 4096 },
   mimeType: { type: String, required: true, maxlength: 150 },
   fileSize: { type: Number, required: true, min: 1 },
   uploadedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
@@ -379,6 +416,7 @@ export const PaymentMethod = defineModel('PaymentMethod', paymentMethodSchema);
 export const Message = defineModel('Message', messageSchema);
 export const Submission = defineModel('Submission', submissionSchema);
 export const ResumeRequest = defineModel('ResumeRequest', resumeRequestSchema);
+export const ScoutingRequest = defineModel('ScoutingRequest', scoutingRequestSchema);
 export const PlayerProfileView = defineModel('PlayerProfileView', playerProfileViewSchema);
 export const Agent = defineModel('Agent', agentSchema);
 export const HomepageHero = defineModel('HomepageHero', homepageHeroSchema);

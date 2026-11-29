@@ -27,6 +27,8 @@ import { PhoneField } from "@/components/ui/PhoneField";
 import { MultiSelect } from "@/components/ui/MultiSelect";
 import { getClientDictionary } from "@/lib/client-dictionaries";
 
+const FOOTBALLBANK_AGENT = "FootballBank International";
+
 export default function PlayerSubmissionForm() {
   const { toast } = useToast();
   const router = useRouter();
@@ -55,6 +57,7 @@ export default function PlayerSubmissionForm() {
     dob: "",
     country: "",
     countryCode: "",
+    agent: "",
     currentClub: "",
     position: "",
     foot: "",
@@ -85,6 +88,22 @@ export default function PlayerSubmissionForm() {
   const uploading = Object.values(uploadProgress).some(
     (p) => p != null && p < 100
   );
+
+  const handleUploadFailure = (key, error) => {
+    setUploadProgress((current) => {
+      const next = { ...current };
+      delete next[key];
+      return next;
+    });
+    const message = error?.message?.toLowerCase().includes("scanning is temporarily unavailable")
+      ? t?.uploadFailedDescription || "The file could not be scanned and saved. Please try again later."
+      : error?.message || t?.uploadFailedDescription || "Please try again later.";
+    toast({
+      title: t?.uploadFailedTitle || "Upload failed",
+      description: message,
+      variant: "destructive",
+    });
+  };
 
   // ✅ Subscription check
   const checkSubscription = async () => {
@@ -232,6 +251,17 @@ export default function PlayerSubmissionForm() {
     }));
   };
 
+  const updateAgentAffiliation = (isFootballBankAgent) => {
+    setFormData((previous) => ({
+      ...previous,
+      agent: isFootballBankAgent
+        ? FOOTBALLBANK_AGENT
+        : previous.agent === FOOTBALLBANK_AGENT
+          ? ""
+          : previous.agent,
+    }));
+  };
+
   const submitForm = async () => {
     if (!formData.headshotUrl) {
       toast({
@@ -339,6 +369,40 @@ export default function PlayerSubmissionForm() {
               phone={formData.phone}
               onCountryCodeChange={(value) => setFormData({ ...formData, phoneCountryCode: value })}
               onPhoneChange={(value) => setFormData({ ...formData, phone: value })}
+            />
+            <fieldset className="md:col-span-2">
+              <legend className="text-sm font-medium">
+                {t?.footballBankAgentQuestion || "Is FootballBank International your agent?"}
+              </legend>
+              <div className="mt-2 flex flex-wrap gap-x-6 gap-y-2">
+                <label className="flex items-center gap-2 text-sm">
+                  <input
+                    type="radio"
+                    name="player-agent-affiliation"
+                    checked={formData.agent === FOOTBALLBANK_AGENT}
+                    onChange={() => updateAgentAffiliation(true)}
+                    className="accent-primary-action"
+                  />
+                  {t?.footballBankAgentYes || "Yes"}
+                </label>
+                <label className="flex items-center gap-2 text-sm">
+                  <input
+                    type="radio"
+                    name="player-agent-affiliation"
+                    checked={formData.agent !== FOOTBALLBANK_AGENT}
+                    onChange={() => updateAgentAffiliation(false)}
+                    className="accent-primary-action"
+                  />
+                  {t?.footballBankAgentNo || "No"}
+                </label>
+              </div>
+            </fieldset>
+            <InputField
+              label={t?.agent || "Representing agent or agency (optional)"}
+              value={formData.agent}
+              onChange={(value) => setFormData({ ...formData, agent: value })}
+              disabled={formData.agent === FOOTBALLBANK_AGENT}
+              maxLength={160}
             />
             <div>
               <Label>{a?.country || "Country"} *</Label>
@@ -510,10 +574,19 @@ export default function PlayerSubmissionForm() {
                     setUploadProgress((prev) => ({ ...prev, headshot: p }));
                   }).then((url) =>
                     setFormData((prev) => ({ ...prev, headshotUrl: url }))
-                  );
+                  ).catch((error) => handleUploadFailure("headshot", error));
                 }}
               />
-              {uploadProgress.headshot != null && <ProgressBar progress={uploadProgress.headshot} />}
+              {uploadProgress.headshot != null && (
+                <>
+                  <ProgressBar progress={uploadProgress.headshot} />
+                  {uploadProgress.headshot >= 99 && uploadProgress.headshot < 100 && (
+                    <p className="mt-1 text-xs text-primary-muted">
+                      {t?.uploadScanningLabel || "Scanning and verifying the image…"}
+                    </p>
+                  )}
+                </>
+              )}
               {formData.headshotUrl && <p className="mt-2 text-xs text-primary-muted">{t?.headshotUploaded || "Headshot uploaded successfully."}</p>}
 
               {/* Legacy multi-photo registration flow retained for historical submissions. */}
@@ -536,7 +609,7 @@ export default function PlayerSubmissionForm() {
                     setUploadProgress((prev) => ({ ...prev, videoPrimary: p }));
                   }).then((url) =>
                     setFormData((prev) => ({ ...prev, videoPrimary: url }))
-                  );
+                  ).catch((error) => handleUploadFailure("videoPrimary", error));
                 }}
               />
               {uploadProgress.videoPrimary != null && (
@@ -552,6 +625,7 @@ export default function PlayerSubmissionForm() {
                 multiple
                 onChange={(e) => {
                   const files = Array.from(e.target.files || []).slice(0, 3);
+                  if (!files.length) return;
                   const uploaders = files.map((file, i) => {
                     const path = `players/${formData.email}/videoAdditional/${file.name}`;
                     return uploadFileWithProgress(path, file, (p) => {
@@ -559,10 +633,16 @@ export default function PlayerSubmissionForm() {
                         ...prev,
                         [`vid-${i}`]: p,
                       }));
+                    }).catch((error) => {
+                      handleUploadFailure(`vid-${i}`, error);
+                      return null;
                     });
                   });
                   Promise.all(uploaders).then((urls) =>
-                    setFormData((prev) => ({ ...prev, videoAdditional: urls }))
+                    setFormData((prev) => ({
+                      ...prev,
+                      videoAdditional: urls.filter(Boolean),
+                    }))
                   );
                 }}
               />
@@ -625,7 +705,7 @@ function ProgressBar({ progress }) {
 }
 
 // Reusable input field
-function InputField({ label, value, onChange, type = "text", disabled = false }) {
+function InputField({ label, value, onChange, type = "text", disabled = false, maxLength }) {
   return (
     <div>
       <Label>{label}</Label>
@@ -633,6 +713,7 @@ function InputField({ label, value, onChange, type = "text", disabled = false })
         type={type}
         value={value}
         disabled={disabled}
+        maxLength={maxLength}
         onChange={(e) => onChange(e.target.value)}
       />
     </div>

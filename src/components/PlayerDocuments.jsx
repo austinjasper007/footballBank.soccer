@@ -2,12 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
-  deleteObject,
-  getDownloadURL,
-  ref,
-  uploadBytesResumable,
-} from "firebase/storage";
-import {
   ArrowDownToLine,
   ChevronRight,
   File,
@@ -21,7 +15,10 @@ import {
   Trash2,
   UploadCloud,
 } from "lucide-react";
-import { storage } from "@/firebase/config";
+import {
+  deleteFirebaseStoragePath,
+} from "@/lib/firebaseStorageCleanup";
+import { uploadSecureFileWithProgress } from "@/lib/uploadWithProgress";
 import {
   MAX_PLAYER_DOCUMENT_BYTES,
   normalizeDocumentFolder,
@@ -43,26 +40,6 @@ const getFileIcon = (fileName, mimeType) => {
   if (["zip", "rar", "7z"].includes(extension)) return FileArchive;
   return File;
 };
-
-function uploadToStorage(file, storagePath, onProgress) {
-  return new Promise((resolve, reject) => {
-    const task = uploadBytesResumable(ref(storage, storagePath), file, {
-      contentType: file.type || "application/octet-stream",
-    });
-    task.on(
-      "state_changed",
-      (snapshot) => onProgress(Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100)),
-      reject,
-      async () => {
-        try {
-          resolve(await getDownloadURL(task.snapshot.ref));
-        } catch (error) {
-          reject(error);
-        }
-      },
-    );
-  });
-}
 
 export default function PlayerDocuments({ playerId, canManage = false }) {
   const [documents, setDocuments] = useState([]);
@@ -151,9 +128,8 @@ export default function PlayerDocuments({ playerId, canManage = false }) {
           folderPath,
           `${Date.now()}-${globalThis.crypto.randomUUID()}-${file.name}`,
         ].filter(Boolean).join("/");
-        let downloadUrl;
         try {
-          downloadUrl = await uploadToStorage(file, storagePath, (progress) => {
+          const uploaded = await uploadSecureFileWithProgress(storagePath, file, "document", (progress) => {
             setUploadProgress({ fileName: file.name, progress });
           });
           const response = await fetch(`/api/admin/players/${encodeURIComponent(playerId)}/documents`, {
@@ -162,21 +138,18 @@ export default function PlayerDocuments({ playerId, canManage = false }) {
             body: JSON.stringify({
               fileName: file.name,
               folderPath,
-              storagePath,
-              downloadUrl,
-              mimeType: file.type || "application/octet-stream",
-              fileSize: file.size,
+              storagePath: uploaded.storagePath,
+              mimeType: uploaded.mimeType,
+              fileSize: uploaded.fileSize,
             }),
           });
           const result = await response.json();
           if (!response.ok) throw new Error(result.error || "Document details could not be saved.");
         } catch (error) {
           try {
-            await deleteObject(ref(storage, storagePath));
+            await deleteFirebaseStoragePath(storagePath);
           } catch (cleanupError) {
-            if (cleanupError.code !== "storage/object-not-found") {
-              throw new Error(`${error.message} The uploaded file could not be cleaned up: ${cleanupError.message}`);
-            }
+            throw new Error(`${error.message} The uploaded file could not be cleaned up: ${cleanupError.message}`);
           }
           throw error;
         }
@@ -199,15 +172,6 @@ export default function PlayerDocuments({ playerId, canManage = false }) {
     setNotice("");
     try {
       const documentUrl = `/api/admin/players/${encodeURIComponent(playerId)}/documents/${encodeURIComponent(document.id)}`;
-      const metadataResponse = await fetch(documentUrl, { cache: "no-store" });
-      const metadata = await metadataResponse.json();
-      if (!metadataResponse.ok) throw new Error(metadata.error || "The document storage path could not be verified.");
-      try {
-        await deleteObject(ref(storage, metadata.storagePath));
-      } catch (error) {
-        if (error.code !== "storage/object-not-found") throw error;
-      }
-
       const deleteResponse = await fetch(documentUrl, {
         method: "DELETE",
       });
@@ -251,7 +215,9 @@ export default function PlayerDocuments({ playerId, canManage = false }) {
           </div>
           {uploadProgress && (
             <p className="mt-3 text-xs text-blue-700">
-              Uploading {uploadProgress.fileName} · {uploadProgress.progress}%
+              {uploadProgress.progress >= 99
+                ? `Scanning and verifying ${uploadProgress.fileName}…`
+                : `Uploading ${uploadProgress.fileName} · ${uploadProgress.progress}%`}
             </p>
           )}
         </form>

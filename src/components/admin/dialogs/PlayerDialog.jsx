@@ -31,6 +31,8 @@ import { MultiSelect } from "@/components/ui/MultiSelect";
 import { PhoneField } from "@/components/ui/PhoneField";
 import { Trash2 } from "lucide-react";
 import { deleteFirebaseStorageFile } from "@/lib/firebaseStorageCleanup";
+const FOOTBALLBANK_AGENT = "FootballBank International";
+
 const normalizeLeagues = (value) => {
   if (Array.isArray(value)) return value;
   if (typeof value === "string") {
@@ -76,6 +78,18 @@ export function PlayerDialog({ open, onOpenChange, player, onSave }) {
   const [uploadProgress, setUploadProgress] = useState({});
   const [pendingStorageDeletes, setPendingStorageDeletes] = useState([]);
   const uploading = Object.values(uploadProgress).some((p) => p < 100);
+  const handleUploadFailure = (key, error) => {
+    setUploadProgress((current) => {
+      const next = { ...current };
+      delete next[key];
+      return next;
+    });
+    toast({
+      title: "Upload failed",
+      description: error?.message || "The file could not be scanned and saved. Please try again.",
+      variant: "destructive",
+    });
+  };
 
   const [formData, setFormData] = useState({
     ...player,
@@ -84,6 +98,7 @@ export function PlayerDialog({ open, onOpenChange, player, onSave }) {
     dob: player?.dob || "",
     country: player?.country || "",
     countryCode: player?.countryCode || "",
+    agent: player?.agent || "",
     currentClub: player?.currentClub || "",
     position: player?.position || "",
     height: player?.height || "",
@@ -130,6 +145,7 @@ export function PlayerDialog({ open, onOpenChange, player, onSave }) {
     dob: player?.dob || "",
     country: player?.country || "",
     countryCode: player?.countryCode || "",
+    agent: player?.agent || "",
     currentClub: player?.currentClub || "",
     position: player?.position || "",
     height: player?.height || "",
@@ -172,6 +188,17 @@ export function PlayerDialog({ open, onOpenChange, player, onSave }) {
         : {}),
       clubHistory: updated,
     });
+  };
+
+  const updateAgentAffiliation = (isFootballBankAgent) => {
+    setFormData((previous) => ({
+      ...previous,
+      agent: isFootballBankAgent
+        ? FOOTBALLBANK_AGENT
+        : previous.agent === FOOTBALLBANK_AGENT
+          ? ""
+          : previous.agent,
+    }));
   };
 
   const handleSave = async () => {
@@ -252,7 +279,7 @@ export function PlayerDialog({ open, onOpenChange, player, onSave }) {
             ...prev.imageUrl.slice(i + 1),
           ],
         }));
-      });
+      }).catch((error) => handleUploadFailure(`img-${i}`, error));
     });
   };
 
@@ -261,14 +288,16 @@ export function PlayerDialog({ open, onOpenChange, player, onSave }) {
     const path = `players/${formData.email || Date.now()}/headshot/${file.name}`;
     uploadFileWithProgress(path, file, (p) =>
       setUploadProgress((prev) => ({ ...prev, headshot: p }))
-    ).then((url) => setFormData((prev) => ({ ...prev, headshotUrl: url })));
+    ).then((url) => setFormData((prev) => ({ ...prev, headshotUrl: url })))
+      .catch((error) => handleUploadFailure("headshot", error));
   };
 
   const handleVideoPrimaryUpload = (file) => {
     const path = `players/${formData.email || Date.now()}/videoPrimary/${file.name}`;
     uploadFileWithProgress(path, file, (p) =>
       setUploadProgress((prev) => ({ ...prev, videoPrimary: p }))
-    ).then((url) => setFormData((prev) => ({ ...prev, videoPrimary: url })));
+    ).then((url) => setFormData((prev) => ({ ...prev, videoPrimary: url })))
+      .catch((error) => handleUploadFailure("videoPrimary", error));
   };
 
   const handleVideoAdditionalUpload = (files) => {
@@ -287,7 +316,7 @@ export function PlayerDialog({ open, onOpenChange, player, onSave }) {
               ...prev.videoAdditional.slice(i + 1),
             ],
           }))
-        );
+        ).catch((error) => handleUploadFailure(`vidadd-${i}`, error));
       });
   };
 
@@ -445,6 +474,40 @@ export function PlayerDialog({ open, onOpenChange, player, onSave }) {
             phone={formData.phone}
             onCountryCodeChange={(value) => setFormData({ ...formData, phoneCountryCode: value })}
             onPhoneChange={(value) => setFormData({ ...formData, phone: value })}
+          />
+          <fieldset className="md:col-span-2">
+            <legend className="text-sm font-medium">
+              Is FootballBank International your agent?
+            </legend>
+            <div className="mt-2 flex flex-wrap gap-x-6 gap-y-2">
+              <label className="flex items-center gap-2 text-sm">
+                <input
+                  type="radio"
+                  name="admin-player-agent-affiliation"
+                  checked={formData.agent === FOOTBALLBANK_AGENT}
+                  onChange={() => updateAgentAffiliation(true)}
+                  className="accent-primary-action"
+                />
+                Yes
+              </label>
+              <label className="flex items-center gap-2 text-sm">
+                <input
+                  type="radio"
+                  name="admin-player-agent-affiliation"
+                  checked={formData.agent !== FOOTBALLBANK_AGENT}
+                  onChange={() => updateAgentAffiliation(false)}
+                  className="accent-primary-action"
+                />
+                No
+              </label>
+            </div>
+          </fieldset>
+          <InputField
+            label="Representing agent or agency (optional)"
+            value={formData.agent}
+            onChange={(value) => setFormData({ ...formData, agent: value })}
+            disabled={formData.agent === FOOTBALLBANK_AGENT}
+            maxLength={160}
           />
           <div>
             <Label>Contract Status</Label>
@@ -721,13 +784,15 @@ export function PlayerDialog({ open, onOpenChange, player, onSave }) {
 }
 
 // InputField helper
-function InputField({ label, value, onChange, type = "text" }) {
+function InputField({ label, value, onChange, type = "text", maxLength, disabled = false }) {
   return (
     <div>
       <Label>{label}</Label>
       <Input
         type={type}
         value={value}
+        maxLength={maxLength}
+        disabled={disabled}
         onChange={(e) => onChange(e.target.value)}
       />
     </div>

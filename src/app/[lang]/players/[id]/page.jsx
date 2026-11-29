@@ -54,6 +54,7 @@ export default async function PlayerPage({ params, searchParams }) {
     lastName: player.lastName,
     position: player.position,
     country: player.country,
+    agent: player.agent,
     currentClub: player.currentClub,
     headshotUrl: player.headshotUrl,
     imageUrl: player.imageUrl || [],

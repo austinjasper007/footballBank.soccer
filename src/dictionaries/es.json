@@ -120,6 +120,7 @@
     "about": "Acerca de",
     "players": "Jugadores",
     "clubsAndScouts": "Clubes y Socios",
+    "scout": "Ojeo",
     "agent": "Representación",
     "representation": "Representación",
     "pricing": "Precios",
@@ -205,6 +206,31 @@
       "subtitle": "Cuéntanos el perfil del jugador, la posición, el mercado, el presupuesto o el requisito deportivo. FootballBank identificará el talento relevante y coordinará la siguiente etapa del proceso de reclutamiento.",
       "requestPlayer": "Solicitar un jugador"
     },
+    "scoutingHome": {
+      "eyebrow": "Ojeo e inteligencia futbolística",
+      "title": "Encuentra al jugador que hay detrás de los datos.",
+      "description": "El reclutamiento comienza con una solicitud clara. Identificamos y evaluamos jugadores según las prioridades deportivas, de edad, posición y presupuesto de tu club, y presentamos perfiles fundamentados para ayudarte a decidir el siguiente paso.",
+      "request": "Solicitar apoyo de ojeo",
+      "explore": "Conoce nuestro método",
+      "cards": [
+        {
+          "title": "Una búsqueda a tu medida",
+          "copy": "Posición, edad, nacionalidad, nivel, plazos y presupuesto."
+        },
+        {
+          "title": "Evaluación basada en pruebas",
+          "copy": "Perfiles estructurados con vídeos de partidos e información disponible."
+        },
+        {
+          "title": "Una lista útil de candidatos",
+          "copy": "Opciones relevantes con fortalezas, contexto y próximos pasos."
+        },
+        {
+          "title": "Acompañamiento durante el proceso",
+          "copy": "Seguimiento, presentaciones y coordinación de reclutamiento cuando lo solicites."
+        }
+      ]
+    },
     "briefSteps": [
       {
         "title": "Define el requisito",
@@ -257,6 +283,254 @@
       "subtitle": "Ya sea que estés reclutando para un club, explorando una alianza futbolística o planeando la siguiente etapa de tu carrera, comienza la conversación con FootballBank.",
       "workWithUs": "Trabaja con nosotros",
       "seekRepresentation": "Buscar representación"
+    }
+  },
+  "scouting": {
+    "seo": {
+      "pageTitle": "Ojeo de fútbol y captación de jugadores",
+      "pageDescription": "Los servicios de ojeo de FootballBank ayudan a los clubes a identificar, evaluar y seguir futbolistas mediante solicitudes de búsqueda claras, informes de ojeo y listas de candidatos.",
+      "formTitle": "Solicitar servicios de ojeo de fútbol",
+      "formDescription": "Envía a FootballBank una solicitud guiada de captación y ojeo para tu club, academia u organización de fútbol.",
+      "keywords": [
+        "ojeador de fútbol",
+        "ojeo de fútbol",
+        "scout de fútbol",
+        "scouting de fútbol",
+        "servicios de ojeo de jugadores",
+        "ojeo para clubes",
+        "identificación de talento futbolístico",
+        "captación de jugadores de fútbol",
+        "informes de ojeo de fútbol",
+        "reclutamiento de futbolistas",
+        "scout de fútbol internacional",
+        "búsqueda de jugadores para clubes"
+      ]
+    },
+    "page": {
+      "eyebrow": "Ojeo e inteligencia de FootballBank",
+      "title": "El reclutamiento comienza con las preguntas adecuadas.",
+      "summary": "Ayudamos a clubes y organizaciones de fútbol a convertir una necesidad de reclutamiento en una búsqueda enfocada, una evaluación fundamentada y una lista de candidatos útil.",
+      "purposeLabel": "Nuestro propósito",
+      "purposeHeading": "Más información. Mejores perfiles. Mejores decisiones.",
+      "purposeCopy": "FootballBank ofrece un servicio práctico de ojeo e identificación de talento para clubes que buscan jugadores adecuados para su plan deportivo, sus criterios de reclutamiento y su realidad operativa. Cada búsqueda comienza con tu solicitud y termina con información que ayuda a tu equipo a decidir qué hacer.",
+      "frameworkTitle": "Qué debe incluir un buen informe de ojeo",
+      "frameworkItems": [
+        {
+          "title": "Encaje en el rol",
+          "copy": "Cómo se ajustan las fortalezas del jugador a la posición y al planteamiento táctico."
+        },
+        {
+          "title": "Evidencia de partidos",
+          "copy": "Vídeos relevantes, competición y contexto de observación."
+        },
+        {
+          "title": "Contexto del jugador",
+          "copy": "Edad, nivel, nacionalidad, disponibilidad y encaje en el mercado."
+        },
+        {
+          "title": "Siguiente paso",
+          "copy": "Aspectos por verificar y seguimiento acordado."
+        }
+      ],
+      "mandateLabel": "Nuestro compromiso",
+      "mandateHeading": "Ojeo con propósito, no solo una base de datos.",
+      "mandateParagraphs": [
+        "Queremos que el descubrimiento de jugadores sea más deliberado y útil. Primero escuchamos la necesidad deportiva, aclaramos qué significa tener éxito y buscamos jugadores cuyo perfil futbolístico y la evidencia disponible respondan a esa necesidad.",
+        "Según la solicitud, el trabajo puede incluir identificación específica de jugadores, revisión de partidos y vídeos, elaboración de perfiles, listas comparativas, análisis de mercados, seguimiento continuo y coordinación de los siguientes pasos acordados. Antes de empezar, confirmamos con cada cliente el alcance, las fuentes de información y los entregables previstos.",
+        "Nuestros informes son herramientas de apoyo a la decisión, no garantías de rendimiento futuro, disponibilidad para un traspaso, estado médico o condiciones contractuales. Indicamos cuando la información no ha sido verificada de forma independiente. Las decisiones finales de fichaje, la debida diligencia y los acuerdos contractuales corresponden al club y a sus profesionales."
+      ],
+      "servicesLabel": "Qué hacemos",
+      "servicesHeading": "Del requisito de tu club a una decisión informada.",
+      "services": [
+        {
+          "title": "Identificación de jugadores",
+          "description": "Convertimos las necesidades de tu plantilla en una búsqueda práctica: función, edad, nivel, nacionalidad, mercado, presupuesto y plazos. Nuestra red e investigación permiten encontrar jugadores relevantes más allá de los nombres habituales."
+        },
+        {
+          "title": "Evaluación basada en pruebas",
+          "description": "Revisamos vídeos de partidos, información de rendimiento y contexto del jugador según los requisitos definidos. Evaluamos su adecuación al rol, fortalezas, aspectos de desarrollo y evidencias disponibles, no solo vídeos de jugadas destacadas."
+        },
+        {
+          "title": "Informes de ojeo y listas de candidatos",
+          "description": "Recibe perfiles seleccionados con información futbolística relevante, notas de evaluación y próximos pasos sugeridos. La lista se puede ajustar cuando cambien tus prioridades y distingue claramente lo observado de lo que aún debe verificarse."
+        },
+        {
+          "title": "Seguimiento y coordinación",
+          "description": "En búsquedas continuas, hacemos seguimiento de los objetivos acordados, actualizamos los perfiles cuando surge nueva información y coordinamos presentaciones o evaluaciones adicionales cuando las partes estén preparadas."
+        }
+      ],
+      "processLabel": "El proceso",
+      "processHeading": "De la solicitud a la lista de candidatos.",
+      "processIntro": "Tú mantienes el control de los criterios y de la decisión. Nosotros aportamos estructura, investigación y contexto futbolístico.",
+      "steps": [
+        {
+          "title": "Solicitud",
+          "description": "Nos explicas la función, el contexto de la plantilla, la edad, el nivel, el presupuesto y la fecha de decisión."
+        },
+        {
+          "title": "Búsqueda",
+          "description": "Acordamos el alcance e identificamos jugadores en mercados y competiciones adecuados."
+        },
+        {
+          "title": "Evaluación",
+          "description": "Revisamos los perfiles relevantes según tus criterios y la información y vídeos disponibles."
+        },
+        {
+          "title": "Presentación",
+          "description": "Recibes una lista o informe claro y decides si solicitas verificaciones o presentaciones adicionales."
+        }
+      ],
+      "ctaEyebrow": "Para clubes, academias y socios",
+      "ctaHeading": "Empecemos por el jugador que necesita tu equipo.",
+      "ctaDescription": "Nuestra solicitud guiada te ayudará a definir la función, el perfil, la nacionalidad, el presupuesto y los plazos antes de que nuestro equipo se ponga en contacto.",
+      "ctaButton": "Solicitar apoyo de ojeo",
+      "requestButton": "Enviar solicitud de ojeo",
+      "processButton": "Así trabajamos"
+    },
+    "form": {
+      "eyebrow": "Solicitud de ojeo",
+      "title": "Cuéntanos qué jugador necesita tu equipo.",
+      "intro": "Cuanto más precisa sea tu solicitud, más enfocada será nuestra búsqueda. Elige las opciones y añade el contexto que ayude a nuestro equipo de ojeo a entender el puesto y tus planes de captación.",
+      "organizationSection": "01 / Tu organización",
+      "organizationIntro": "Indícanos quién realiza la solicitud y cómo puede contactarte nuestro equipo.",
+      "profileSection": "02 / Perfil del jugador",
+      "profileIntro": "Define los filtros más importantes. Puedes elegir opciones flexibles si la búsqueda aún está tomando forma.",
+      "parametersSection": "03 / Parámetros de captación",
+      "parametersIntro": "Estos datos nos ayudan a centrarnos en opciones realistas y planificar el nivel de investigación adecuado.",
+      "organizationName": "Nombre del club u organización",
+      "organizationType": "Tipo de organización",
+      "organizationCountry": "¿Dónde tiene su sede la organización?",
+      "contactName": "Tu nombre",
+      "email": "Correo electrónico profesional",
+      "phone": "Teléfono / WhatsApp",
+      "serviceType": "¿Qué apoyo de ojeo necesitas?",
+      "serviceHint": "Elige el resultado principal que esperas de esta solicitud.",
+      "ageRange": "Edad objetivo",
+      "position": "Posición prioritaria",
+      "positionHint": "Selecciona primero la posición que quieres reforzar.",
+      "nationality": "Nacionalidad preferida",
+      "nationalityHint": "Elige una nacionalidad o deja la búsqueda abierta a todas.",
+      "noNationalityPreference": "Sin preferencia de nacionalidad",
+      "playingLevel": "Nivel de juego objetivo",
+      "competitionType": "Experiencia en competiciones",
+      "preferredFoot": "Pie preferido",
+      "budgetRange": "Presupuesto de traspaso / captación",
+      "budgetHint": "Una estimación ayuda; elige privado si prefieres hablarlo directamente.",
+      "timeline": "¿Cuándo necesitas la lista de candidatos?",
+      "extraDescription": "Descripción adicional",
+      "extraDescriptionHint": "Añade la función táctica, atributos clave, contexto de la plantilla, ligas preferidas, necesidades de vídeo, situación contractual u otra información útil.",
+      "extraDescriptionPlaceholder": "Por ejemplo: un central zurdo que se sienta cómodo defendiendo con la línea adelantada y esté disponible para el mercado de verano...",
+      "descriptionLimit": "Hasta 3.000 caracteres",
+      "chooseOption": "Elige una opción",
+      "nextTitle": "Qué sucede después",
+      "nextSteps": [
+        {
+          "title": "Revisión de la solicitud",
+          "copy": "Revisamos tus prioridades y podemos contactarte para aclarar la búsqueda."
+        },
+        {
+          "title": "Alcance y plazos",
+          "copy": "Confirmamos el alcance propuesto y acordamos los siguientes pasos."
+        },
+        {
+          "title": "Investigación de jugadores",
+          "copy": "Nuestro equipo comienza a identificar y evaluar perfiles relevantes."
+        },
+        {
+          "title": "Tu lista de candidatos",
+          "copy": "Compartimos los resultados y hablamos de evaluaciones o presentaciones adicionales."
+        }
+      ],
+      "learnMore": "Conoce nuestro servicio de ojeo",
+      "privacyNote": "Usaremos tus datos para evaluar y responder a esta solicitud de ojeo. No incluyas información personal sensible de ningún jugador.",
+      "sending": "Enviando solicitud...",
+      "submit": "Enviar solicitud de ojeo",
+      "successTitle": "Tu solicitud de ojeo se ha registrado.",
+      "successMessage": "Nuestro equipo revisará tus requisitos.",
+      "reference": "Referencia",
+      "notificationWarning": "La solicitud se ha guardado, pero no se pudo enviar la notificación por correo. Nuestro equipo puede consultarla en el panel de administración. Para asuntos urgentes, escribe a contact@footballbank.soccer.",
+      "submissionError": "No se pudo enviar tu solicitud de ojeo. Inténtalo de nuevo.",
+      "errors": {
+        "submit": "No se pudo enviar tu solicitud de ojeo. Inténtalo de nuevo."
+      },
+      "options": {
+        "organizationTypes": [
+          "Club profesional",
+          "Academia",
+          "Club semiprofesional",
+          "Agencia de fútbol",
+          "Federación",
+          "Otra organización de fútbol"
+        ],
+        "serviceTypes": [
+          "Captación de un jugador",
+          "Lista de varios jugadores",
+          "Ojeo en directo de partidos",
+          "Análisis de vídeo y rendimiento",
+          "Seguimiento de jugadores",
+          "Estrategia de captación y análisis de mercado"
+        ],
+        "ageRanges": [
+          "Menor de 16",
+          "16–18",
+          "19–21",
+          "22–24",
+          "25–27",
+          "28 o más",
+          "Sin preferencia de edad"
+        ],
+        "positions": [
+          "Portero",
+          "Defensa central",
+          "Lateral",
+          "Carrilero",
+          "Mediocentro defensivo",
+          "Centrocampista",
+          "Mediapunta",
+          "Extremo",
+          "Delantero",
+          "Delantero centro",
+          "Cualquier posición"
+        ],
+        "playingLevels": [
+          "Academia / juvenil",
+          "Reserva / desarrollo",
+          "Semiprofesional",
+          "Profesional",
+          "Primera división / élite",
+          "Sin preferencia de nivel"
+        ],
+        "competitionTypes": [
+          "Liga nacional",
+          "Copa nacional",
+          "Competición continental",
+          "Competición internacional",
+          "Cualquier competición"
+        ],
+        "budgetRanges": [
+          "Aún no definido",
+          "Agente libre / cesión",
+          "Menos de 50.000 USD",
+          "50.000–250.000 USD",
+          "250.000–1 millón USD",
+          "1–5 millones USD",
+          "Más de 5 millones USD",
+          "Prefiero hablarlo en privado"
+        ],
+        "timelines": [
+          "De inmediato",
+          "En menos de 1 mes",
+          "En 1–3 meses",
+          "Próximo mercado de fichajes",
+          "En 6–12 meses",
+          "Continuo / sin fecha fija"
+        ],
+        "footPreferences": [
+          "Derecho",
+          "Izquierdo",
+          "Cualquiera de los dos"
+        ]
+      }
     }
   },
   "playerProfile": {
@@ -503,6 +777,10 @@
     "stepComplete": "Completado",
     "step1Title": "Información Personal y Disponibilidad",
     "dateOfBirth": "Fecha de Nacimiento",
+    "agent": "Agente o agencia representante (opcional)",
+    "footballBankAgentQuestion": "¿FootballBank International es tu agente?",
+    "footballBankAgentYes": "Sí",
+    "footballBankAgentNo": "No",
     "currentClub": "Club actual",
     "selectCountry": "Selecciona un país",
     "position": "Posición",
@@ -546,6 +824,9 @@
     "headshotRequiredDescription": "Sube una foto del jugador antes de enviar.",
     "uploadInProgressTitle": "Carga en progreso",
     "uploadInProgressDescription": "Espera a que terminen todas las cargas antes de enviar.",
+    "uploadFailedTitle": "Error al subir el archivo",
+    "uploadFailedDescription": "No se pudo analizar y guardar el archivo. Inténtalo de nuevo más tarde.",
+    "uploadScanningLabel": "Analizando y verificando la imagen…",
     "completeFieldsTitle": "Completa los campos requeridos",
     "completeFieldsDescription": "Revisa la información resaltada antes de continuar.",
     "successTitle": "Éxito",

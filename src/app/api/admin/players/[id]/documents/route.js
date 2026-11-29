@@ -6,8 +6,8 @@ import { Player, PlayerDocument } from "@/lib/schemas";
 import {
   documentStoragePrefix,
   normalizeDocumentFileName,
-  validateFirebaseDocumentUrl,
 } from "@/lib/playerDocuments";
+import { getAdminStorageBucket } from "@/lib/firebaseAdminStorage";
 import {
   MAX_PLAYER_DOCUMENT_BYTES,
   normalizeDocumentFolder,
@@ -47,7 +47,6 @@ export async function POST(request, { params }) {
 
   let fileName;
   let folderPath;
-  let downloadUrl;
   try {
     fileName = normalizeDocumentFileName(input.fileName);
     folderPath = normalizeDocumentFolder(input.folderPath || "");
@@ -70,7 +69,10 @@ export async function POST(request, { params }) {
     ) {
       return jsonError("Upload the document to this player's document folder.", 400);
     }
-    downloadUrl = validateFirebaseDocumentUrl(input.downloadUrl, input.storagePath);
+    const expectedPrefix = `${documentStoragePrefix(id)}${folderPath ? `${folderPath}/` : ""}`;
+    if (!input.storagePath.startsWith(expectedPrefix)) {
+      return jsonError("Upload the document to its selected folder.", 400);
+    }
   } catch (error) {
     return jsonError(error.message, 400);
   }
@@ -78,12 +80,20 @@ export async function POST(request, { params }) {
   try {
     await dbConnect();
     if (!await Player.exists({ _id: id })) return jsonError("Player not found.", 404);
+    const [metadata] = await getAdminStorageBucket().file(input.storagePath).getMetadata();
+    if (
+      Number(metadata.size) !== input.fileSize ||
+      metadata.contentType !== input.mimeType ||
+      metadata.metadata?.firebaseStorageDownloadTokens
+    ) {
+      return jsonError("The uploaded document did not pass secure storage verification.", 400);
+    }
     const document = await PlayerDocument.create({
       playerId: id,
       fileName,
       folderPath,
       storagePath: input.storagePath,
-      downloadUrl,
+      downloadUrl: "",
       mimeType: input.mimeType.trim(),
       fileSize: input.fileSize,
       uploadedBy: user.id,

@@ -17,6 +17,10 @@ export default function ClientLayoutWrapper({ children, lang }) {
     setIsClient(true);
   }, []);
 
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   // Use a consistent base className to avoid hydration mismatches
   // Define className as a constant to ensure server/client consistency
   const mainClassName = "mx-auto min-h-screen max-w-full";

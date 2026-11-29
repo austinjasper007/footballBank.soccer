@@ -208,14 +208,23 @@ export function BlogPostDialog({ open, onOpenChange, post, onSave }) {
                   const file = e.target.files?.[0];
                   if (!file) return;
                   const path = `posts/${formData.title || Date.now()}/featured/${file.name}`;
-                  const url = await uploadFileWithProgress(path, file, (progress) => {
-                    setUploadProgress(progress);
-                  });
-                  setFormData((prev) => ({
-                    ...prev,
-                    imageUrl: [...prev.imageUrl, url],
-                  }));
-                  setUploadProgress(null);
+                  try {
+                    const url = await uploadFileWithProgress(path, file, (progress) => {
+                      setUploadProgress(progress);
+                    });
+                    setFormData((prev) => ({
+                      ...prev,
+                      imageUrl: [...prev.imageUrl, url],
+                    }));
+                  } catch (error) {
+                    toast({
+                      title: "Upload failed",
+                      description: error?.message || "The image could not be scanned and saved.",
+                      variant: "destructive",
+                    });
+                  } finally {
+                    setUploadProgress(null);
+                  }
                 }}
               />
               {uploadProgress !== null && (

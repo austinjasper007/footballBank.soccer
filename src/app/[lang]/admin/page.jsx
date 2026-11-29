@@ -12,6 +12,7 @@ import { SettingsView } from "@/components/admin/views/SettingsView";
 import UsersView from "@/components/admin/views/UsersView";
 import AgentView from "@/components/admin/views/AgentView";
 import ResumeRequestsView from "@/components/admin/views/ResumeRequestsView";
+import ScoutingRequestsView from "@/components/admin/views/ScoutingRequestsView";
 import MediaPortalView from "@/components/admin/views/MediaPortalView";
 import { useAuth } from "@/context/NewAuthContext";
 import { useToast } from "@/hooks/use-toast";
@@ -99,6 +100,8 @@ const AdminDashboard = () => {
         return <SubmissionsView refreshPulse={refreshPulse} />;
       case "resume-requests":
         return <ResumeRequestsView refreshPulse={refreshPulse} />;
+      case "scouting-requests":
+        return <ScoutingRequestsView refreshPulse={refreshPulse} />;
       case "shop":
         return <DashboardView />;
       case "blog":
@@ -136,6 +139,10 @@ const AdminDashboard = () => {
       "resume-requests": {
         title: "Resume Requests",
         subtitle: "Review registered user requests for player information",
+      },
+      "scouting-requests": {
+        title: "Scouting Requests",
+        subtitle: "Review recruitment briefs and keep scouting follow-up records",
       },
       shop: { title: "Shop", subtitle: "Manage products and inventory" },
       blog: { title: "Blog", subtitle: "Create and manage blog content" },

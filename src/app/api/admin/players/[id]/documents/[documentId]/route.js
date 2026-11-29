@@ -4,6 +4,7 @@ import dbConnect from "@/lib/mongodb";
 import { getAuthUser } from "@/lib/oauth";
 import { PlayerDocument } from "@/lib/schemas";
 import { documentStoragePrefix } from "@/lib/playerDocuments";
+import { deleteStorageObject } from "@/lib/firebaseAdminStorage";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -55,6 +56,7 @@ export async function DELETE(_request, { params }) {
   try {
     const result = await getDocument(id, documentId);
     if (result.response) return result.response;
+    await deleteStorageObject(result.document.storagePath);
     await PlayerDocument.deleteOne({ _id: documentId, playerId: id });
     return NextResponse.json({ success: true });
   } catch (error) {

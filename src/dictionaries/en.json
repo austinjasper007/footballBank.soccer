@@ -120,6 +120,7 @@
     "about": "About",
     "players": "Players",
     "clubsAndScouts": "Clubs & Partners",
+    "scout": "Scout",
     "agent": "Representation",
     "representation": "Representation",
     "pricing": "Pricing",
@@ -206,6 +207,31 @@
       "subtitle": "Tell us the player profile, position, market, budget or sporting requirement. FootballBank will identify relevant talent and coordinate the next stage of the recruitment process.",
       "requestPlayer": "Request a player"
     },
+    "scoutingHome": {
+      "eyebrow": "Scouting & intelligence",
+      "title": "Find the player behind the numbers.",
+      "description": "Recruitment starts with a clear brief. We identify and assess players against your sporting, age, positional and budget priorities, then deliver considered profiles to support your next decision.",
+      "request": "Request scouting support",
+      "explore": "Explore our approach",
+      "cards": [
+        {
+          "title": "A brief built around you",
+          "copy": "Position, age band, nationality, level, timing and budget."
+        },
+        {
+          "title": "Evidence-led assessment",
+          "copy": "Structured player profiles informed by match footage and available data."
+        },
+        {
+          "title": "A usable shortlist",
+          "copy": "Relevant options presented with strengths, context and next steps."
+        },
+        {
+          "title": "Support through the process",
+          "copy": "Follow-up, introductions and recruitment coordination when requested."
+        }
+      ]
+    },
     "briefSteps": [
       {
         "title": "Define the requirement",
@@ -258,6 +284,254 @@
       "subtitle": "Whether you're recruiting for a club, exploring a football partnership or planning the next stage of your career, start the conversation with FootballBank.",
       "workWithUs": "Work with us",
       "seekRepresentation": "Seek representation"
+    }
+  },
+  "scouting": {
+    "seo": {
+      "pageTitle": "Football Scouting & Player Recruitment",
+      "pageDescription": "FootballBank scouting services help clubs identify, assess and monitor football players with clear recruitment briefs, scouting reports and player shortlists.",
+      "formTitle": "Request Football Scouting Services",
+      "formDescription": "Send FootballBank a guided player recruitment and scouting brief for your club, academy or football organization.",
+      "keywords": [
+        "football scout",
+        "football scouting",
+        "soccer scout",
+        "soccer scouting",
+        "player scouting services",
+        "football scouting agency",
+        "scouting services for clubs",
+        "football talent identification",
+        "player recruitment scouting",
+        "football scouting reports",
+        "soccer player recruitment",
+        "scouting and recruitment"
+      ]
+    },
+    "page": {
+      "eyebrow": "FootballBank scouting & intelligence",
+      "title": "Recruitment begins with the right questions.",
+      "summary": "We help clubs and football organizations turn a recruitment need into a focused search, a credible assessment and a shortlist they can act on.",
+      "purposeLabel": "The purpose",
+      "purposeHeading": "Better insight. Better-fit players. Better decisions.",
+      "purposeCopy": "FootballBank provides a practical scouting and talent identification service for clubs seeking players who fit their sporting plan, recruitment parameters and operational reality. Each search starts with your brief and ends with information that helps your staff decide what to do next.",
+      "frameworkTitle": "What a useful scouting report includes",
+      "frameworkItems": [
+        {
+          "title": "Role fit",
+          "copy": "How the player's strengths match the position and tactical brief."
+        },
+        {
+          "title": "Match evidence",
+          "copy": "Relevant footage, competition and observation context."
+        },
+        {
+          "title": "Player context",
+          "copy": "Age, level, nationality, availability and market fit."
+        },
+        {
+          "title": "Next step",
+          "copy": "Questions to verify and agreed follow-up."
+        }
+      ],
+      "mandateLabel": "Our mandate",
+      "mandateHeading": "Scouting with a purpose, not just a database.",
+      "mandateParagraphs": [
+        "Our intention is to make player discovery more deliberate and useful. We listen to the sporting problem first, clarify what success looks like, and then search for players whose available evidence and football profile align with that need.",
+        "Depending on the brief, the work may include targeted player identification, match and video review, player profiling, comparative shortlists, market mapping, ongoing monitoring and coordination of an agreed next step. The scope, information sources and expected deliverables are confirmed with each client before work begins.",
+        "Our reports are decision-support tools, not guarantees of future performance, transfer availability, medical status or contract terms. Where information has not been independently confirmed, it is identified as such. Final recruitment decisions, due diligence and contractual arrangements remain with the club and its appointed professionals."
+      ],
+      "servicesLabel": "What we do",
+      "servicesHeading": "A clear line from your requirement to the next decision.",
+      "services": [
+        {
+          "title": "Player identification",
+          "description": "We translate your squad needs into a practical search brief: role, age profile, playing level, nationality, market, budget and timing. Our network and research help surface relevant players beyond the obvious names."
+        },
+        {
+          "title": "Evidence-led assessment",
+          "description": "We review available match footage, performance information and player context against the requirements you set. Assessments focus on role fit, strengths, development areas and the evidence available, not highlight clips alone."
+        },
+        {
+          "title": "Scouting reports and shortlists",
+          "description": "Receive curated player profiles with relevant football details, assessment notes and suggested next steps. A shortlist can be refined as your priorities change, with clear distinctions between observed information and information still to be verified."
+        },
+        {
+          "title": "Monitoring and coordination",
+          "description": "For ongoing searches, we can track agreed targets, update profiles as new information becomes available and coordinate introductions or further assessment when all parties are ready."
+        }
+      ],
+      "processLabel": "The process",
+      "processHeading": "From brief to shortlist.",
+      "processIntro": "You stay in control of the criteria and the decision. We bring structure, research and football context to the search.",
+      "steps": [
+        {
+          "title": "Brief",
+          "description": "You tell us the role, squad context, age band, level, budget and decision date."
+        },
+        {
+          "title": "Search",
+          "description": "We agree the search scope and identify players from suitable markets and competitions."
+        },
+        {
+          "title": "Assess",
+          "description": "Relevant profiles are reviewed against your criteria using the information and footage available."
+        },
+        {
+          "title": "Present",
+          "description": "You receive a clear shortlist or report, then decide whether to request further checks or introductions."
+        }
+      ],
+      "ctaEyebrow": "For clubs, academies & partners",
+      "ctaHeading": "Start with the player your team needs.",
+      "ctaDescription": "Our guided brief will help you set out the role, profile, nationality, budget and timing before our team follows up.",
+      "ctaButton": "Request scouting support",
+      "requestButton": "Submit a scouting brief",
+      "processButton": "See how we work"
+    },
+    "form": {
+      "eyebrow": "Scouting request",
+      "title": "Tell us who your team needs.",
+      "intro": "The more precise your brief, the more focused our search can be. Choose from the options below, then add any context that will help our scouting team understand the role and your recruitment plans.",
+      "organizationSection": "01 / Your organization",
+      "organizationIntro": "Tell us who is making the request and how our team can reach you.",
+      "profileSection": "02 / The player profile",
+      "profileIntro": "Set the most important filters. Choose a flexible option if your search is still taking shape.",
+      "parametersSection": "03 / Recruitment parameters",
+      "parametersIntro": "These details help us focus on realistic options and plan the right level of research.",
+      "organizationName": "Club or organization name",
+      "organizationType": "Organization type",
+      "organizationCountry": "Where is your organization based?",
+      "contactName": "Your name",
+      "email": "Work email",
+      "phone": "Phone / WhatsApp",
+      "serviceType": "What scouting support do you need?",
+      "serviceHint": "Choose the main outcome you want from this request.",
+      "ageRange": "Target age range",
+      "position": "Priority playing position",
+      "positionHint": "Select the position you are recruiting for first.",
+      "nationality": "Preferred nationality",
+      "nationalityHint": "Choose one nationality or leave the search open to all.",
+      "noNationalityPreference": "No nationality preference",
+      "playingLevel": "Target playing level",
+      "competitionType": "Competition experience",
+      "preferredFoot": "Preferred foot",
+      "budgetRange": "Transfer / recruitment budget",
+      "budgetHint": "A guide is helpful; select private if you would rather discuss this directly.",
+      "timeline": "When do you need a shortlist?",
+      "extraDescription": "Extra description",
+      "extraDescriptionHint": "Add tactical role, key attributes, current squad context, preferred leagues, video requirements, contract needs or anything else we should know.",
+      "extraDescriptionPlaceholder": "For example: a left-footed centre-back comfortable defending a high line, available for the summer window...",
+      "descriptionLimit": "Up to 3,000 characters",
+      "chooseOption": "Choose an option",
+      "nextTitle": "What happens next",
+      "nextSteps": [
+        {
+          "title": "Brief review",
+          "copy": "We review your priorities and may contact you to clarify the search."
+        },
+        {
+          "title": "Scope & timing",
+          "copy": "We confirm the proposed search scope and agree practical next steps."
+        },
+        {
+          "title": "Player research",
+          "copy": "Our team begins identifying and assessing relevant profiles."
+        },
+        {
+          "title": "Your shortlist",
+          "copy": "We share findings and discuss any further assessment or introductions."
+        }
+      ],
+      "learnMore": "Learn about our scouting service",
+      "privacyNote": "Your information is used to assess and respond to this scouting brief. Please do not include sensitive personal information about a player.",
+      "sending": "Sending brief...",
+      "submit": "Submit scouting brief",
+      "successTitle": "Your scouting brief has been recorded.",
+      "successMessage": "Our team will review your requirements.",
+      "reference": "Reference",
+      "notificationWarning": "Your request is saved, but the email notification could not be delivered. Our team can still access it in the admin dashboard; if you need urgent help, email contact@footballbank.soccer.",
+      "submissionError": "We could not submit your scouting request. Please try again.",
+      "errors": {
+        "submit": "We could not submit your scouting request. Please try again."
+      },
+      "options": {
+        "organizationTypes": [
+          "Professional club",
+          "Academy",
+          "Semi-professional club",
+          "Football agency",
+          "Federation",
+          "Other football organization"
+        ],
+        "serviceTypes": [
+          "Individual player recruitment",
+          "Multi-player shortlist",
+          "Live match scouting",
+          "Video and performance analysis",
+          "Player monitoring and follow-up",
+          "Recruitment strategy and market mapping"
+        ],
+        "ageRanges": [
+          "Under 16",
+          "16–18",
+          "19–21",
+          "22–24",
+          "25–27",
+          "28 and over",
+          "No age preference"
+        ],
+        "positions": [
+          "Goalkeeper",
+          "Centre-back",
+          "Full-back",
+          "Wing-back",
+          "Defensive midfielder",
+          "Central midfielder",
+          "Attacking midfielder",
+          "Winger",
+          "Forward",
+          "Striker",
+          "Any position"
+        ],
+        "playingLevels": [
+          "Academy / youth",
+          "Reserve / development",
+          "Semi-professional",
+          "Professional",
+          "Top-flight / elite",
+          "No level preference"
+        ],
+        "competitionTypes": [
+          "Domestic league",
+          "Domestic cup",
+          "Continental competition",
+          "International competition",
+          "Any competition"
+        ],
+        "budgetRanges": [
+          "Not set yet",
+          "Free transfer / loan",
+          "Under $50,000",
+          "$50,000–$250,000",
+          "$250,000–$1 million",
+          "$1 million–$5 million",
+          "Over $5 million",
+          "Prefer to discuss privately"
+        ],
+        "timelines": [
+          "Immediately",
+          "Within 1 month",
+          "Within 1–3 months",
+          "Next transfer window",
+          "Within 6–12 months",
+          "Ongoing / no fixed date"
+        ],
+        "footPreferences": [
+          "Right",
+          "Left",
+          "Either foot"
+        ]
+      }
     }
   },
   "playerProfile": {
@@ -504,6 +778,10 @@
     "stepComplete": "Complete",
     "step1Title": "Personal & Availability",
     "dateOfBirth": "Date of Birth",
+    "agent": "Representing agent or agency (optional)",
+    "footballBankAgentQuestion": "Is FootballBank International your agent?",
+    "footballBankAgentYes": "Yes",
+    "footballBankAgentNo": "No",
     "currentClub": "Current club",
     "selectCountry": "Select country",
     "position": "Position",
@@ -547,6 +825,9 @@
     "headshotRequiredDescription": "Please upload a player headshot before submitting.",
     "uploadInProgressTitle": "Upload in progress",
     "uploadInProgressDescription": "Please wait for all uploads to finish before submitting.",
+    "uploadFailedTitle": "Upload failed",
+    "uploadFailedDescription": "The file could not be scanned and saved. Please try again later.",
+    "uploadScanningLabel": "Scanning and verifying the image…",
     "completeFieldsTitle": "Complete the required fields",
     "completeFieldsDescription": "Check the highlighted information before continuing.",
     "successTitle": "Success",
